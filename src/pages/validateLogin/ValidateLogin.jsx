@@ -60,7 +60,7 @@ const ValidateLogin = () => {
           <Alert
             className='info-container'
             message="Informational Notes"
-            description="Login ID and password are sent to your email and phone."
+            description="Login ID and password are sent to your email."
             type="info"
             showIcon
           />

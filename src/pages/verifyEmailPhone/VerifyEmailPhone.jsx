@@ -1,15 +1,15 @@
 import React from 'react';
-import { Form, Input, Button } from 'antd';
+import { Form, Input, Button, Alert, Space } from 'antd';
 import { useNavigate } from 'react-router-dom';
-import './verifyEmailPhone.scss';
+import './verifyEmailPhone.scss'; // You might want to rename this SCSS file as well
 import axios from 'axios';
 import { API_BASE_URL } from '../../config';
 // notification
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { Alert, Space } from 'antd';
 
-const VerifyEmailPhone = () => {
+// Renamed component for clarity
+const VerifyEmail = () => {
   const navigate = useNavigate();
 
   // Notification functions
@@ -18,10 +18,11 @@ const VerifyEmailPhone = () => {
 
   const onFinish = async (values) => {
     try {
-      const response = await axios.post(`${API_BASE_URL}/verify`, {
+      // The endpoint should point to your updated verify route (e.g., /verifyEmail)
+      const response = await axios.post(`${API_BASE_URL}/verifyEmail`, {
         email: values.email,
         emailCode: values.emailCode,
-        phoneCode: values.phoneCode,
+        // phoneCode is no longer sent
       });
 
       if (response.status === 200) {
@@ -46,7 +47,8 @@ const VerifyEmailPhone = () => {
     <div className="verify-container">
       <ToastContainer />
       <div className="verify-form-content">
-        <h2>Verify Email and Phone</h2>
+        {/* Title updated */}
+        <h2>Verify Your Email</h2>
         <Space
           direction="vertical"
           style={{
@@ -56,14 +58,15 @@ const VerifyEmailPhone = () => {
           <Alert
             className='info-container'
             message="Informational Notes"
-            description="verification codes are sent to your email and phone."
+            // Description updated
+            description="A verification code has been sent to your email."
             type="info"
             showIcon
           />
-
         </Space>
         <Form
-          name="verify_email_phone"
+          // Form name updated for clarity
+          name="verify_email"
           className="verify-form"
           onFinish={onFinish}
         >
@@ -79,19 +82,16 @@ const VerifyEmailPhone = () => {
           >
             <Input className="large-input" placeholder="Email Verification Code" />
           </Form.Item>
-          <Form.Item
-            name="phoneCode"
-            rules={[{ required: true, message: 'Please input the Phone Verification Code!' }]}
-          >
-            <Input className="large-input" placeholder="Phone Verification Code" />
-          </Form.Item>
+          
+          {/* The entire Form.Item for phoneCode has been removed */}
+
           <Form.Item>
             <Button type="primary" htmlType="submit" className="verify-form-button large-input">
               Verify
             </Button>
           </Form.Item>
           <div className="all-rights-reserved">
-            © 2024 <span>YouVote</span> Inc. all rights reserved.
+            © 2025 <span>YouVote</span> Inc. all rights reserved.
           </div>
         </Form>
       </div>
@@ -99,4 +99,5 @@ const VerifyEmailPhone = () => {
   );
 };
 
-export default VerifyEmailPhone;
+// Export name updated
+export default VerifyEmail;
